@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove Parcheggiare - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+        
+        /* Sidebar Desktop */
+        .sidebar { 
+            width: 250px; 
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B); 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            height: 100%; 
+            padding-top: 2rem; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000; 
+        }
+
+        /* FIX COLORE VIOLA: Forza i link a essere bianchi e rimuove sottolineatura */
+        .sidebar a, 
+        .sidebar a:link, 
+        .sidebar a:visited { 
+            display: block; 
+            color: #FFFFFF !important; 
+            padding: 1rem; 
+            text-decoration: none; 
+            font-size: 1.1rem; 
+            transition: background-color 0.3s; 
+        }
+
+        .sidebar a:hover { 
+            background-color: #607D73 !important; 
+            color: #FFFFFF !important;
+        }
+
+        .content { margin-left: 250px; padding: 2rem; background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%); min-height: 100vh; }
+        .content h2 { color: #4c5f5b; margin-bottom: 1.5rem; font-size: 2rem; }
+        
+        .info-card { background: #FFFFFF; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; border-left: 5px solid #4c5f5b; }
+        .info-card h3 { color: #4c5f5b; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+        
+        /* Tariffe */
+        .tariffe-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 1rem; }
+        .periodo-box { background: #f9f9f9; padding: 15px; border-radius: 8px; }
+        .periodo-box h4 { color: #d48806; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
+        .tariffe-list { list-style: none; padding-left: 0; font-size: 0.95rem; }
+        .tariffe-list li { margin-bottom: 5px; padding-left: 15px; position: relative; }
+        .tariffe-list li::before { content: "•"; position: absolute; left: 0; color: #4c5f5b; font-weight: bold; }
+
+        .total-box { margin-top: 1.5rem; padding: 1rem; background: #4c5f5b; color: white; border-radius: 8px; text-align: center; }
+        .total-box strong { font-size: 1.2rem; }
+
+        /* Mappa */
+        .map-container { background: #FFFFFF; padding: 0.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 2rem; }
+        .responsive-map { position: relative; overflow: hidden; width: 100%; padding-top: 55%; }
+        .responsive-map iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 5px; }
+
+        .btn-directions { display: inline-flex; align-items: center; background: #4c5f5b; color: white; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 1rem; transition: 0.3s; }
+        .btn-directions:hover { background: #3a4a47; }
+
+        /* Footer */
+        .footer { background-color: #333; color: #FFFFFF; text-align: center; padding: 1.5rem; margin-left: 250px; }
+        .footer a { color: #FFFFFF; text-decoration: none; margin: 0 0.5rem; }
+
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        /* --- MODIFICA MOBILE --- */
+        @media (max-width: 768px) { 
+            .sidebar { width: 100%; height: auto; position: relative; padding: 15px; } 
+            .sidebar .nav-links { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .sidebar a, .sidebar a:link, .sidebar a:visited { 
+                padding: 10px 5px; 
+                font-size: 0.85rem; 
+                background: rgba(255,255,255,0.1); 
+                border-radius: 5px; 
+                text-align: center; 
+            }
+            .content { margin-left: 0; padding: 1.5rem; }
+            .footer { margin-left: 0; }
+            .tariffe-container { grid-template-columns: 1fr; }
+            .responsive-map { padding-top: 85%; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Popolata da menu.js -->
+    <div class="sidebar"></div>
+
+    <div class="content">
+        <h2 id="park-title">Dove Parcheggiare</h2>
+
+        <div class="info-card">
+            <h3 id="park-name">Parcheggio AMTS Famà</h3>
+            <p id="park-intro">La soluzione ideale per vicinanza e sicurezza, situato a pochi minuti a piedi da Casa Dalmazia.</p>
+            
+            <div class="tariffe-container">
+                <div class="periodo-box">
+                    <h4 id="day-title">Periodo Diurno (08:00 - 21:00)</h4>
+                    <ul class="tariffe-list">
+                        <li id="day-1">Fino a 1 ora: <strong>€ 0,50</strong></li>
+                        <li id="day-2">Fino a 2 ore: <strong>€ 1,00</strong></li>
+                        <li id="day-3">Dalla 2h+1 min: <strong>€ 0,50 ogni 2h</strong></li>
+                        <li id="day-max">Massimo diurno: <strong>€ 3,00</strong></li>
+                    </ul>
+                </div>
+                <div class="periodo-box">
+                    <h4 id="night-title">Periodo Notturno (21:00 - 08:00)</h4>
+                    <ul class="tariffe-list">
+                        <li id="night-1">Fino a 2 ore: <strong>€ 0,50</strong></li>
+                        <li id="night-2">Dalla 2h+1 min: <strong>€ 0,50 ogni 2h</strong></li>
+                        <li id="night-max">Massimo notturno: <strong>€ 1,00</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="total-box">
+                <span id="total-text">Tariffa Massima Giornaliera (24h):</span> <strong>€ 4,00</strong>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3 id="walk-title">Percorso a piedi per Casa Dalmazia</h3>
+            <p id="walk-desc">Dall'uscita del parcheggio alla struttura il percorso è brevissimo (circa 2-4 minuti).</p>
+            
+            <div class="map-container">
+                <div class="responsive-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m24!1m12!1m3!1d1581.25!2d15.0915!3d37.5215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m9!3e2!4m3!3m2!1d37.5225546!2d15.0934424!4m3!3m2!1d37.520585!2d15.091535!5e0!3m2!1sit!2sit!4v1714579000000!5m2!1sit!2sit" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <a href="https://www.google.com/maps/dir/?api=1&origin=37.5225546,15.0934424&destination=37.520585,15.091535&travelmode=walking" target="_blank" class="btn-directions" id="btn-map">
+                AVVIA NAVIGATORE PEDONALE
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p id="footer-text">Contatti:</p>
+        <a href="https://wa.me/393478465880" target="_blank">WhatsApp</a> |
+        <a href="mailto:emilianacostantini@gmail.com">Email</a>
+    </div>
+
+    <script src="menu.js"></script>
+
+    <script>
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            
+            document.getElementById('park-title').textContent = isIt ? 'Where to Park' : 'Dove Parcheggiare';
+            document.getElementById('park-intro').textContent = isIt ? 'The ideal solution for proximity and safety, located just a few minutes walk from Casa Dalmazia.' : 'La soluzione ideale per vicinanza e sicurezza, situato a pochi minuti a piedi da Casa Dalmazia.';
+            document.getElementById('day-title').textContent = isIt ? 'Daytime Period (08:00 - 21:00)' : 'Periodo Diurno (08:00 - 21:00)';
+            document.getElementById('total-text').textContent = isIt ? 'Maximum Daily Rate (24h):' : 'Tariffa Massima Giornaliera (24h):';
+            document.getElementById('btn-map').textContent = isIt ? 'START WALKING NAVIGATION' : 'AVVIA NAVIGATORE PEDONALE';
+
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Parking' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? "Passa all'Italiano" : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+    </script>
+</body>
+</html>

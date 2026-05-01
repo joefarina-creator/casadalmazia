@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenota - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+        
+        /* Sidebar Desktop */
+        .sidebar { width: 250px; background: linear-gradient(45deg, #4c5f5b, #5A6F6B); position: fixed; top: 0; left: 0; height: 100%; padding-top: 2rem; z-index: 1000; }
+        .sidebar a { display: block; color: #FFFFFF; padding: 1rem; text-decoration: none; font-size: 1.1rem; transition: background-color 0.3s; }
+        .sidebar a:hover { background-color: #607D73; }
+
+        /* Main Content */
+        .content { margin-left: 270px; padding: 2rem; background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%); min-height: 100vh; }
+        .content h2 { color: #4c5f5b; margin-bottom: 1.5rem; font-size: 2rem; border-bottom: 3px solid #d48806; display: inline-block; padding-bottom: 5px; }
+        
+        /* Box Stili con Accenti Senape */
+        .promo-box, .booking-form-container { 
+            background: #FFFFFF; 
+            padding: 2rem; 
+            border-radius: 10px; 
+            border-left: 5px solid #d48806; 
+            margin-bottom: 2rem; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+
+        .discount-badge { display: inline-block; background: #d48806; color: white; padding: 0.5rem 1rem; border-radius: 5px; font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem; }
+        
+        /* Form Styles */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #4c5f5b; }
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 0.8rem; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 1rem;
+        }
+
+        .btn-submit { 
+            display: inline-block; 
+            background: #4c5f5b; 
+            color: white; 
+            padding: 1rem 2rem; 
+            text-decoration: none; 
+            border: none;
+            border-radius: 5px; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-submit:hover { background: #d48806; }
+
+        .whatsapp-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #128C7E;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer { background-color: #333; color: #FFFFFF; text-align: center; padding: 1.5rem; }
+        .footer a { color: #FFFFFF; text-decoration: none; margin: 0 0.5rem; }
+
+        /* --- OTTIMIZZAZIONE MOBILE --- */
+        @media (max-width: 768px) { 
+            .sidebar { 
+                width: 100%; 
+                height: auto; 
+                position: relative; 
+                padding: 10px;
+                background: #4c5f5b;
+            } 
+            .sidebar .nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 8px;
+            }
+            .sidebar a { 
+                padding: 12px 5px; 
+                font-size: 0.85rem; 
+                background: rgba(255,255,255,0.1); 
+                border-radius: 5px;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .content { margin-left: 0; padding: 1.5rem; }
+            .content h2 { font-size: 1.6rem; }
+            .promo-box, .booking-form-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="come-arrivare.html">Come Arrivare</a>
+            <a href="cosa-fare.html">Cosa Fare</a>
+            <a href="dove-parcheggiare.html">Dove Parcheggiare</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="dicono-di-noi.html">Dicono di Noi</a>
+            <a href="prenota.html">Prenota</a>
+            <a href="posizione.html">Posizione</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Prenota Direttamente</h2>
+        
+        <!-- Box Promozionale -->
+        <div class="promo-box">
+            <div class="discount-badge">Sconto -10% Garantito</div>
+            <p>Prenotando tramite questo modulo o via WhatsApp, risparmi le commissioni dei portali esterni e ottieni uno <strong>sconto immediato del 10%</strong> sulla tua quotazione[cite: 4].</p>
+        </div>
+
+        <!-- Box Modulo Prenotazione -->
+        <div class="booking-form-container">
+            <h3>Richiedi un preventivo</h3>
+            <br>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="checkin">Data di Check-in:</label>
+                    <input type="date" id="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout">Data di Check-out:</label>
+                    <input type="date" id="checkout" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Note o Messaggi Speciali:</label>
+                    <textarea id="notes" rows="4" placeholder="Indica il numero di persone o altre necessità..."></textarea>
+                </div>
+                <button type="button" onclick="sendEmail()" class="btn-submit">Verifica Disponibilità e Prezzo</button>
+            </form>
+            
+            <a href="https://wa.me/393478465880" class="whatsapp-link" target="_blank">
+                Oppure prenota via WhatsApp: +39 347 846 5880[cite: 4]
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Contatti:</p>
+        <a href="https://wa.me/393478465880" target="_blank">WhatsApp</a> |
+        <a href="mailto:emilianacostantini@gmail.com">Email</a>
+    </div>
+
+    <script>
+        function sendEmail() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const notes = document.getElementById('notes').value;
+            const email = "emilianacostantini@gmail.com";
+            
+            if(!checkin || !checkout) {
+                alert("Per favore, inserisci le date di check-in e check-out.");
+                return;
+            }
+
+            const subject = encodeURIComponent("Richiesta Prenotazione Casa Dalmazia - Sconto 10%");
+            const body = encodeURIComponent(
+                "Gentile Emiliana,\n\n" +
+                "Vorrei richiedere una quotazione per un soggiorno presso Casa Dalmazia:\n\n" +
+                "- Data Check-in: " + checkin + "\n" +
+                "- Data Check-out: " + checkout + "\n" +
+                "- Note: " + notes + "\n\n" +
+                "Attendo una vostra conferma con il prezzo scontato del 10%. Grazie!"
+            );
+
+            window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        }
+    </script>
+</body>
+</html>

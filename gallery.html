@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+
+        /* Sidebar Desktop - Predisposta per menu.js */
+        .sidebar { 
+            width: 250px; 
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B); 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            height: 100%; 
+            padding-top: 2rem; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000; 
+        }
+
+        /* FIX COLORE VIOLA: Forza i link a essere sempre bianchi */
+        .sidebar a, 
+        .sidebar a:link, 
+        .sidebar a:visited { 
+            display: block; 
+            color: #FFFFFF !important; 
+            padding: 1rem; 
+            text-decoration: none; 
+            font-size: 1.1rem; 
+            transition: background-color 0.3s; 
+        }
+
+        .sidebar a:hover { 
+            background-color: #607D73 !important; 
+            color: #FFFFFF !important;
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 2rem;
+            background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%);
+            min-height: 100vh;
+        }
+
+        .content h2 { color: #4c5f5b; margin-bottom: 1rem; font-size: 2rem; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            border-radius: 5px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover { transform: scale(1.05); }
+
+        /* Fullscreen Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .fullscreen-image-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 80%;
+            text-align: center;
+        }
+
+        .fullscreen-image {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 5px;
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #FFFFFF;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFFFFF;
+            font-size: 3rem;
+            cursor: pointer;
+            user-select: none;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .arrow:hover { color: #4c5f5b; }
+        .arrow-left { left: -60px; }
+        .arrow-right { right: -60px; }
+
+        /* Footer sincronizzato con le altre pagine */
+        .footer {
+            background-color: #333;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 1.5rem;
+            margin-left: 250px;
+        }
+
+        .footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        /* Pulsante Lingua nella Sidebar */
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; padding: 15px; } 
+            .sidebar .nav-links { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .sidebar a, .sidebar a:link, .sidebar a:visited { 
+                padding: 10px 5px; 
+                font-size: 0.85rem; 
+                background: rgba(255,255,255,0.1); 
+                border-radius: 5px; 
+                text-align: center; 
+            }
+            .content { margin-left: 0; padding: 1.5rem; }
+            .footer { margin-left: 0; }
+            .arrow-left { left: 10px; }
+            .arrow-right { right: 10px; }
+            .gallery img { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar popolata da menu.js -->
+    <div class="sidebar"></div>
+
+    <div class="content">
+        <h2 id="gal-title">Gallery</h2>
+        <div class="gallery">
+            <img src="images/hall.jpg" alt="Hall d'ingresso" onclick="openFullscreen(0)">
+            <img src="images/ingresso.jpg" alt="Ingresso principale" onclick="openFullscreen(1)">
+            <img src="images/soggiorno.jpg" alt="Soggiorno" onclick="openFullscreen(2)">
+            <img src="images/tv.jpg" alt="Area TV" onclick="openFullscreen(3)">
+            <img src="images/divano.jpg" alt="Divano" onclick="openFullscreen(4)">
+            <img src="images/cucina.jpg" alt="Cucina" onclick="openFullscreen(5)">
+            <img src="images/bagno.jpg" alt="Bagno" onclick="openFullscreen(6)">
+            <img src="images/wc.jpg" alt="WC" onclick="openFullscreen(7)">
+            <img src="images/colazione.jpg" alt="Colazione" onclick="openFullscreen(8)">
+            <img src="images/finestre.jpg" alt="Finestre" onclick="openFullscreen(9)">
+            <img src="images/esterno.jpg" alt="Esterno" onclick="openFullscreen(10)">
+            <img src="images/letto.jpg" alt="Camera letto 1" onclick="openFullscreen(11)">
+            <img src="images/letto2.jpg" alt="Camera letto 2" onclick="openFullscreen(12)">
+            <img src="images/palazzo.jpg" alt="Palazzo" onclick="openFullscreen(13)">
+        </div>
+    </div>
+
+    <div class="fullscreen-modal" id="fullscreenModal">
+        <div class="fullscreen-image-container">
+            <span class="close-btn" onclick="closeFullscreen()">×</span>
+            <span class="arrow arrow-left">&#10094;</span>
+            <img class="fullscreen-image" id="fullscreenImage" src="" alt="">
+            <span class="arrow arrow-right">&#10095;</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p id="footer-text">Contatti:</p>
+        <a href="https://wa.me/393478465880" target="_blank">WhatsApp</a> |
+        <a href="mailto:emilianacostantini@gmail.com">Email</a>
+    </div>
+
+    <script src="menu.js"></script>
+    <script>
+        const images = [
+            'images/hall.jpg', 'images/ingresso.jpg', 'images/soggiorno.jpg', 'images/tv.jpg',
+            'images/divano.jpg', 'images/cucina.jpg', 'images/bagno.jpg', 'images/wc.jpg',
+            'images/colazione.jpg', 'images/finestre.jpg', 'images/esterno.jpg', 'images/letto.jpg',
+            'images/letto2.jpg', 'images/palazzo.jpg'
+        ];
+        let currentIndex = 0;
+
+        function openFullscreen(index) {
+            currentIndex = index;
+            updateFullscreenImage();
+            document.getElementById('fullscreenModal').style.display = 'flex';
+        }
+
+        function closeFullscreen() {
+            document.getElementById('fullscreenModal').style.display = 'none';
+        }
+
+        function updateFullscreenImage() {
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            fullscreenImage.src = images[currentIndex];
+        }
+
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = images.length - 1;
+            if (currentIndex >= images.length) currentIndex = 0;
+            updateFullscreenImage();
+        }
+
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            document.getElementById('gal-title').textContent = isIt ? 'Gallery' : 'Gallery';
+            document.getElementById('footer-text').textContent = isIt ? 'Contact Us:' : 'Contatti:';
+
+            // Traduzione Menu sincronizzata (ID da menu.js)
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Parking' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? "Passa all'Italiano" : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('fullscreenModal');
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeFullscreen(); });
+            document.querySelector('.arrow-left').addEventListener('click', (e) => { e.stopPropagation(); changeImage(-1); });
+            document.querySelector('.arrow-right').addEventListener('click', (e) => { e.stopPropagation(); changeImage(1); });
+            document.addEventListener('keydown', (e) => {
+                if (modal.style.display === 'flex') {
+                    if (e.key === 'ArrowLeft') changeImage(-1);
+                    else if (e.key === 'ArrowRight') changeImage(1);
+                    else if (e.key === 'Escape') closeFullscreen();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

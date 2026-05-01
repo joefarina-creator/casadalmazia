@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Casa Dalmazia: appartamento elegante e luminoso a Catania.">
+    <title>Casa Dalmazia - Casa Vacanze a Catania</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background-color: #4c5f5b;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/sfondo.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        .hero-content h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; padding: 0 10px; }
+
+        .cta-button {
+            background-color: #FFFFFF;
+            color: #4c5f5b;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border: 2px solid #FFFFFF;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar Desktop */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #FFFFFF;
+            padding: 1rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover { background-color: #607D73; }
+
+        /* Contenuto e Footer con spazi ridotti per evitare vuoti eccessivi */
+        .content { 
+            margin-left: 250px; 
+            padding: 3rem 2rem 1.5rem 2rem; 
+            background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%); 
+            min-height: auto; 
+        }
+
+        .content h2 { color: #4c5f5b; margin-bottom: 1rem; }
+
+        .footer { 
+            background-color: #333; 
+            color: #FFFFFF; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-left: 250px;
+        }
+
+        .footer a { color: #FFFFFF; text-decoration: none; margin: 0 1rem; }
+
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        /* MOBILE: Configurazione a due colonne */
+        @media (max-width: 768px) {
+            .sidebar { 
+                width: 100%; height: auto; position: relative; padding: 15px; 
+            }
+            .sidebar .nav-links { 
+                display: grid !important; 
+                grid-template-columns: 1fr 1fr; /* Forza le due colonne */
+                gap: 10px; 
+            }
+            .sidebar a { 
+                padding: 10px 5px; font-size: 0.85rem; 
+                background: rgba(255,255,255,0.1); border-radius: 5px; text-align: center; 
+            }
+            .content { margin-left: 0; padding: 2rem 1rem; }
+            .footer { margin-left: 0; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- La sidebar viene popolata dal file menu.js -->
+    <div class="sidebar"></div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title">Casa Dalmazia</h1>
+            <p id="hero-text">Un’oasi di eleganza e comfort a Catania, a due passi dalla metro Giuffrida e dal centro, senza lo stress del centro storico.</p>
+            <a href="prenota.html" class="cta-button" id="cta-text">Prenota Ora</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 id="content-title">Benvenuti a Casa Dalmazia</h2>
+        <p id="content-text">Situata in un elegante palazzo in Via Dalmazia, Casa Dalmazia è un appartamento luminoso e raffinato, perfetto per chi cerca un soggiorno rilassante a Catania. Con ampie finestre, parquet a lisca di pesce in rovere e dettagli in verde menta, la casa unisce stile e comfort. A pochi passi dalla fermata Metro Giuffrida e con facile accesso all’autostrada, è la scelta ideale per esplorare la città senza lo stress del centro storico.</p>
+    </div>
+
+    <div class="footer">
+        <p id="footer-text">Contattaci per prenotazioni:</p>
+        <a href="https://wa.me/393478465880" target="_blank">WhatsApp</a> |
+        <a href="mailto:emilianacostantini@gmail.com">Email</a>
+    </div>
+
+    <!-- Script fondamentale per caricare il menu[cite: 1] -->
+    <script src="menu.js"></script>
+
+    <script>
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            
+            // Traduzione testi pagina
+            document.getElementById('hero-text').textContent = isIt ? 'An oasis of elegance and comfort in Catania, steps from the Giuffrida metro.' : 'Un’oasi di eleganza e comfort a Catania, a due passi dalla metro Giuffrida.';
+            document.getElementById('cta-text').textContent = isIt ? 'Book Now' : 'Prenota Ora';
+            document.getElementById('content-title').textContent = isIt ? 'Welcome to Casa Dalmazia' : 'Benvenuti a Casa Dalmazia';
+            document.getElementById('footer-text').textContent = isIt ? 'Contact us for bookings:' : 'Contattaci per prenotazioni:';
+            
+            // Traduzione menu (assicurati che menu.js abbia questi ID)
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Where to Park' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? 'Passa all\'Italiano' : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+    </script>
+</body>
+</html>

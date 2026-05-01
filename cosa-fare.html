@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cosa fare a Catania: scopri i luoghi più belli da visitare vicino a Casa Dalmazia, dall'Etna al barocco di Via Crociferi.">
+    <title>Cosa Fare - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+
+        /* Sidebar - Struttura per menu.js */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #FFFFFF;
+            padding: 1rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover { background-color: #607D73; }
+
+        /* Contenuto principale */
+        .content {
+            margin-left: 250px;
+            padding: 3rem 2rem;
+            background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%);
+            min-height: 100vh;
+        }
+
+        .content h2 {
+            color: #4c5f5b;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            border-bottom: 3px solid #4c5f5b;
+            display: inline-block;
+        }
+
+        /* Griglia Attività */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-card:hover { transform: translateY(-5px); }
+        .activity-card h3 { color: #4c5f5b; margin-bottom: 0.8rem; font-size: 1.4rem; }
+        .activity-card p { font-size: 0.95rem; color: #555; margin-bottom: 1rem; }
+
+        .tag {
+            display: inline-block;
+            background: #E8ECEF;
+            color: #4c5f5b;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        /* Mobile Responsive - Layout a due colonne */
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; padding: 15px; }
+            .sidebar .nav-links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .sidebar a { padding: 10px 5px; font-size: 0.85rem; background: rgba(255,255,255,0.1); border-radius: 5px; text-align: center; }
+            .content { margin-left: 0; padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- La sidebar viene popolata automaticamente da menu.js[cite: 2, 3] -->
+    <div class="sidebar"></div>
+
+    <div class="content">
+        <h2 id="todo-title">Cosa Fare a Catania</h2>
+        
+        <div class="activities-grid">
+            
+            <div class="activity-card">
+                <span class="tag" id="tag-heart">Il Cuore della Città</span>
+                <h3 id="title-duomo">Piazza Duomo</h3>
+                <p id="desc-duomo">La Fontana dell’Elefante, la Cattedrale di Sant’Agata e i palazzi barocchi: Piazza Duomo è il salotto buono di Catania. Visitatela al tramonto quando si illumina di una luce magica!</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-unesco">UNESCO & Shopping</span>
+                <h3 id="title-etnea">Via Etnea & Crociferi</h3>
+                <p id="desc-etnea">Percorrete la via principale per lo shopping e i bar storici. Non perdete la scenografica Via dei Crociferi, una delle strade barocche più belle d’Europa e Patrimonio dell'Umanità UNESCO.</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-tradition">Tradizione Locale</span>
+                <h3 id="title-fish">La Pescheria (A’ Piscarìa)</h3>
+                <p id="desc-fish">Il mercato del pesce storico è un’esplosione di colori e profumi. Venite la mattina presto per vivere l’atmosfera autentica e assaggiare ostriche fresche o arancini caldi.</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-culture">Cultura</span>
+                <h3 id="title-monastery">Monastero di San Nicolò</h3>
+                <p id="desc-monastery">Uno dei complessi monastici più grandi d’Europa, oggi sede universitaria. Il tour guidato è spettacolare, specialmente durante gli eventi serali nel chiostro.</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-arch">Architettura & Lirica</span>
+                <h3 id="title-theatre">Teatro Massimo Bellini</h3>
+                <p id="desc-theatre">Inaugurato nel 1890, è il gioiello lirico di Catania con un'acustica perfetta e sale dorate. Da visitare per un’opera indimenticabile o per ammirare i suoi affreschi sontuosi.</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-nature">Natura & Avventura</span>
+                <h3 id="title-etna">Monte Etna</h3>
+                <p id="desc-etna">Il vulcano attivo più alto d’Europa è imperdibile. In estate si sale fino a 3000m tra i crateri, in inverno si scia ammirando il mare. Tour organizzati partono vicinissimo a noi!</p>
+            </div>
+
+            <div class="activity-card">
+                <span class="tag" id="tag-trip">Gita fuori porta</span>
+                <h3 id="title-taormina">Taormina & Isola Bella</h3>
+                <p id="desc-taormina">A circa 50 minuti di distanza, offre uno dei panorami più famosi al mondo dal Teatro Antico. Passeggiate nel centro elegante o fate un tuffo nelle acque cristalline di Isola Bella.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script del Menu[cite: 2, 3] -->
+    <script src="menu.js"></script>
+
+    <!-- Script della Traduzione -->
+    <script>
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            
+            // Traduzione Titolo Pagina
+            document.getElementById('todo-title').textContent = isIt ? 'Things to Do in Catania' : 'Cosa Fare a Catania';
+
+            // Traduzione Card
+            document.getElementById('tag-heart').textContent = isIt ? 'The Heart of the City' : 'Il Cuore della Città';
+            document.getElementById('desc-duomo').textContent = isIt ? 'The Elephant Fountain, St. Agatas Cathedral, and Baroque palaces: Piazza Duomo is Catanias living room. Visit at sunset when it lights up magically!' : 'La Fontana dell’Elefante, la Cattedrale di Sant’Agata e i palazzi barocchi: Piazza Duomo è il salotto buono di Catania. Visitatela al tramonto quando si illumina di una luce magica!';
+            
+            document.getElementById('tag-unesco').textContent = isIt ? 'UNESCO & Shopping' : 'UNESCO & Shopping';
+            document.getElementById('desc-etnea').textContent = isIt ? 'Walk the main street for shopping and historic bars. Don’t miss the scenic Via dei Crociferi, one of the most beautiful Baroque streets in Europe and a UNESCO World Heritage site.' : 'Percorrete la via principale per lo shopping e i bar storici. Non perdete la scenografica Via dei Crociferi, una delle strade barocche più belle d’Europa e Patrimonio dell\'Umanità UNESCO.';
+
+            document.getElementById('tag-tradition').textContent = isIt ? 'Local Tradition' : 'Tradizione Locale';
+            document.getElementById('desc-fish').textContent = isIt ? 'The historic fish market is an explosion of colors and scents. Come early in the morning to experience the authentic atmosphere and taste fresh oysters or hot arancini.' : 'Il mercato del pesce storico è un’esplosione di colori e profumi. Venite la mattina presto per vivere l’atmosfera autentica e assaggiare ostriche fresche o arancini caldi.';
+
+            document.getElementById('tag-nature').textContent = isIt ? 'Nature & Adventure' : 'Natura & Avventura';
+            document.getElementById('desc-etna').textContent = isIt ? 'The highest active volcano in Europe is unmissable. In summer you can climb to 3000m among the craters, in winter you can ski with a sea view. Organized tours start very close to us!' : 'Il vulcano attivo più alto d’Europa è imperdibile. In estate si sale fino a 3000m tra i crateri, in inverno si scia ammirando il mare. Tour organizzati partono vicinissimo a noi!';
+
+            // Traduzione menu (ID gestiti da menu.js)[cite: 2, 3]
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Where to Park' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? "Passa all'Italiano" : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+    </script>
+</body>
+</html>

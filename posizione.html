@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posizione - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e Stili Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+        
+        /* Sidebar Desktop - Predisposta per menu.js */
+        .sidebar { 
+            width: 250px; 
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B); 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            height: 100%; 
+            padding-top: 2rem; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000; 
+        }
+
+        /* FIX COLORE VIOLA: Forza i link a essere sempre bianchi */
+        .sidebar a, 
+        .sidebar a:link, 
+        .sidebar a:visited { 
+            display: block; 
+            color: #FFFFFF !important; 
+            padding: 1rem; 
+            text-decoration: none; 
+            font-size: 1.1rem; 
+            transition: background-color 0.3s; 
+        }
+
+        .sidebar a:hover { 
+            background-color: #607D73 !important; 
+            color: #FFFFFF !important;
+        }
+
+        /* Area Contenuto Principale */
+        .content { margin-left: 250px; padding: 2rem; background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%); min-height: 100vh; }
+        .content h2 { color: #4c5f5b; margin-bottom: 1.5rem; font-size: 2rem; border-bottom: 3px solid #d48806; display: inline-block; padding-bottom: 5px; }
+        
+        /* Card di Testo */
+        .info-card { background: #FFFFFF; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 2rem; border-left: 5px solid #d48806; }
+        .intro-text { font-size: 1.05rem; color: #333; }
+
+        /* Contenitore Mappa */
+        .map-container { 
+            background: #FFFFFF; 
+            padding: 0.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        .responsive-map { position: relative; overflow: hidden; width: 100%; padding-top: 55%; }
+        .responsive-map iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 5px; }
+        
+        /* Street View Link */
+        .street-view-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            background: #fdfdfd;
+            color: #4c5f5b !important;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border-top: 1px solid #eee;
+            transition: 0.3s;
+        }
+        .street-view-link:hover { background: #f4f4f4; color: #d48806 !important; }
+        .pegman-svg { width: 22px; height: 32px; margin-right: 12px; fill: #d48806; }
+
+        /* Griglia Pulsanti Calcolo Percorso */
+        .btn-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        
+        .btn-directions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #4c5f5b;
+            color: white !important;
+            padding: 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .btn-directions:hover { background: #d48806; }
+
+        /* Icone M e P */
+        .icon-box { margin-right: 10px; display: flex; align-items: center; }
+        .m-logo { background-color: #DA291C; color: white; font-weight: 900; padding: 2px 6px; border-radius: 3px; font-size: 0.8rem; }
+        .p-logo { background-color: #0056b3; color: white; font-weight: bold; padding: 2px 7px; border-radius: 3px; font-size: 0.8rem; }
+
+        /* Footer */
+        .footer { background-color: #333; color: #FFFFFF; text-align: center; padding: 1.5rem; margin-left: 250px; }
+        .footer a { color: #FFFFFF; text-decoration: none; margin: 0 0.5rem; }
+
+        /* Pulsante Lingua */
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        /* --- OTTIMIZZAZIONE MOBILE --- */
+        @media (max-width: 768px) { 
+            .sidebar { width: 100%; height: auto; position: relative; padding: 15px; } 
+            .sidebar .nav-links { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .sidebar a, .sidebar a:link, .sidebar a:visited { 
+                padding: 10px 5px; 
+                font-size: 0.85rem; 
+                background: rgba(255,255,255,0.1); 
+                border-radius: 5px; 
+                text-align: center; 
+            }
+            .content { margin-left: 0; padding: 1.5rem; }
+            .footer { margin-left: 0; }
+            .content h2 { font-size: 1.6rem; }
+            .responsive-map { padding-top: 75%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigazione popolata da menu.js -->
+    <div class="sidebar"></div>
+
+    <!-- Contenuto -->
+    <div class="content">
+        <h2 id="pos-title">Posizione</h2>
+        
+        <div class="info-card">
+            <p class="intro-text" id="pos-intro">
+                Casa Dalmazia si trova in <strong>Via Dalmazia 114, Catania</strong>, a pochi passi dalla fermata <strong>Metro Giuffrida</strong>.[cite: 3, 8]
+                Dalla stazione centrale di Catania, prendi la metro in direzione Nesima e scendi a Giuffrida (5 minuti).[cite: 3, 8]
+                Se arrivi in auto, l’accesso all’autostrada A18 è a soli 2 km.[cite: 3, 8]
+                <strong>Prova il comodissimo ed economico Parcheggio Fama a pochi minuti dalla casa.</strong> 
+                L’aeroporto di Catania-Fontanarossa dista 15 minuti in macchina.[cite: 3, 8]
+            </p>
+        </div>
+
+        <div class="map-container">
+            <div class="responsive-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3164.675!2d15.091535!3d37.520585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1313fcc765668d2b%3A0xc600c3b52d4310d5!2sVia%20Dalmazia%2C%20114%2C%2095127%20Catania%20CT!5e0!3m2!1sit!2sit!4v1714574000000!5m2!1sit!2sit" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            
+            <a href="https://www.google.com/maps/@37.5203788,15.0913986,3a,75y,46.68h,88.14t/data=!3m6!1e1!3m4!1sKCzSjfr9_OsLO0XEApAqlg!2e0!7i16384!8i8192" target="_blank" class="street-view-link" id="btn-street">
+                <svg class="pegman-svg" viewBox="0 0 24 24">
+                    <path d="M12,2C10.9,2,10,2.9,10,4s0.9,2,2,2s2-0.9,2-2S13.1,2,12,2z M17,9c0-1.7-1.3-3-3-3h-4C8.3,6,7,7.3,7,9v5h2v7h2v-5h2v5h2v-7h2V9z"/>
+                </svg>
+                VEDI L'INGRESSO (STREET VIEW)
+            </a>
+        </div>
+
+        <div class="btn-group">
+            <a href="https://www.google.com/maps/dir/Aeroporto+di+Catania+Fontanarossa/Via+Dalmazia+114,+Catania" target="_blank" class="btn-directions" id="btn-airport">
+                ✈ DALL'AEROPORTO
+            </a>
+
+            <a href="https://www.google.com/maps/dir/37.5225546,15.0934424/Via+Dalmazia+114,+Catania" target="_blank" class="btn-directions" id="btn-parking">
+                <span class="icon-box"><span class="p-logo">P</span></span> DAL PARCHEGGIO FAMÀ
+            </a>
+
+            <a href="https://www.google.com/maps/dir/Giuffrida,+Catania/Via+Dalmazia+114,+Catania" target="_blank" class="btn-directions" id="btn-metro">
+                <span class="icon-box"><span class="m-logo">M</span></span> DALLA METRO GIUFFRIDA
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p id="footer-text">Contatti:</p>
+        <a href="https://wa.me/393478465880" target="_blank">WhatsApp</a> |
+        <a href="mailto:emilianacostantini@gmail.com">Email</a>
+    </div>
+
+    <!-- Script Menu -->
+    <script src="menu.js"></script>
+
+    <!-- Script Traduzione -->
+    <script>
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            
+            // Testi Pagina
+            document.getElementById('pos-title').textContent = isIt ? 'Location' : 'Posizione';
+            document.getElementById('btn-street').innerHTML = isIt ? '<svg class="pegman-svg" viewBox="0 0 24 24"><path d="M12,2C10.9,2,10,2.9,10,4s0.9,2,2,2s2-0.9,2-2S13.1,2,12,2z M17,9c0-1.7-1.3-3-3-3h-4C8.3,6,7,7.3,7,9v5h2v7h2v-5h2v5h2v-7h2V9z"/></svg> SEE ENTRANCE (STREET VIEW)' : '<svg class="pegman-svg" viewBox="0 0 24 24"><path d="M12,2C10.9,2,10,2.9,10,4s0.9,2,2,2s2-0.9,2-2S13.1,2,12,2z M17,9c0-1.7-1.3-3-3-3h-4C8.3,6,7,7.3,7,9v5h2v7h2v-5h2v5h2v-7h2V9z"/></svg> VEDI L\'INGRESSO (STREET VIEW)';
+            document.getElementById('btn-airport').textContent = isIt ? '✈ FROM THE AIRPORT' : '✈ DALL\'AEROPORTO';
+            document.getElementById('btn-parking').innerHTML = isIt ? '<span class="icon-box"><span class="p-logo">P</span></span> FROM FAMÀ PARKING' : '<span class="icon-box"><span class="p-logo">P</span></span> DAL PARCHEGGIO FAMÀ';
+            document.getElementById('btn-metro').innerHTML = isIt ? '<span class="icon-box"><span class="m-logo">M</span></span> FROM GIUFFRIDA METRO' : '<span class="icon-box"><span class="m-logo">M</span></span> DALLA METRO GIUFFRIDA';
+            document.getElementById('footer-text').textContent = isIt ? 'Contact Us:' : 'Contatti:';
+
+            // Traduzione Menu (ID da menu.js)
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Parking' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? "Passa all'Italiano" : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+    </script>
+</body>
+</html>

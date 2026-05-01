@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verifica la disponibilità di Casa Dalmazia a Catania. Prenota il tuo soggiorno nel nostro appartamento elegante e luminoso.">
+    <title>Calendario - Casa Dalmazia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FFFFFF; color: #333; line-height: 1.6; }
+
+        /* Sidebar - Struttura per menu.js */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(45deg, #4c5f5b, #5A6F6B);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #FFFFFF;
+            padding: 1rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover { background-color: #607D73; }
+
+        /* Contenuto principale */
+        .content {
+            margin-left: 250px;
+            padding: 3rem 2rem;
+            background: linear-gradient(45deg, #6D7F7B 0%, #E8ECEF 100%);
+            min-height: 100vh;
+        }
+
+        .content h2 { color: #4c5f5b; margin-bottom: 1.5rem; font-size: 2.2rem; font-weight: 700; }
+        .content p { max-width: 800px; margin-bottom: 2rem; color: #444; font-size: 1.1rem; }
+
+        .calendar-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 900px;
+        }
+
+        .responsive-iframe-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 75%; 
+        }
+
+        .responsive-iframe-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 0; border-radius: 8px;
+        }
+
+        .cta-footer {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #4c5f5b;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            max-width: 900px;
+        }
+
+        .cta-footer a { color: white; font-weight: 700; text-decoration: underline; }
+
+        .language-switch { padding: 1rem; }
+        .language-switch button {
+            background-color: #FFFFFF; color: #4c5f5b; padding: 0.5rem 1rem;
+            border: none; border-radius: 5px; font-weight: 700; cursor: pointer; width: 100%;
+        }
+
+        /* Mobile Responsive - Layout a due colonne */
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; padding: 15px; }
+            .sidebar .nav-links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .sidebar a { padding: 10px 5px; font-size: 0.85rem; background: rgba(255,255,255,0.1); border-radius: 5px; text-align: center; }
+            .content { margin-left: 0; padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- La sidebar viene popolata automaticamente da menu.js[cite: 2] -->
+    <div class="sidebar"></div>
+
+    <div class="content">
+        <h2 id="cal-title">Disponibilità Casa Dalmazia</h2>
+        <p id="cal-desc">Consulta il calendario aggiornato per pianificare il tuo soggiorno a Catania. Le date occupate sono sincronizzate in tempo reale.</p>
+
+        <div class="calendar-card">
+            <div class="responsive-iframe-container">
+                <iframe src="https://calendar.google.com/calendar/embed?src=fh8bd464p8g3pj0j3tgb3ccc2uhtadum%40import.calendar.google.com&ctz=Europe%2FRome" style="border: 0" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+
+        <div class="cta-footer">
+            <span id="cta-footer-text">Hai scelto le tue date?</span> <a href="prenota.html" id="link-book-footer">Clicca qui per procedere con la prenotazione</a>
+        </div>
+    </div>
+
+    <!-- Script del Menu[cite: 2] -->
+    <script src="menu.js"></script>
+
+    <!-- Script della Traduzione -->
+    <script>
+        let currentLang = 'it';
+        function toggleLanguage() {
+            const isIt = currentLang === 'it';
+            
+            // Traduzione testi pagina
+            document.getElementById('cal-title').textContent = isIt ? 'Casa Dalmazia Availability' : 'Disponibilità Casa Dalmazia';
+            document.getElementById('cal-desc').textContent = isIt ? 'Check our updated calendar to plan your stay in Catania. Occupied dates are synced in real time.' : 'Consulta il calendario aggiornato per pianificare il tuo soggiorno a Catania. Le date occupate sono sincronizzate in tempo reale.';
+            document.getElementById('cta-footer-text').textContent = isIt ? 'Have you chosen your dates?' : 'Hai scelto le tue date?';
+            document.getElementById('link-book-footer').textContent = isIt ? 'Click here to proceed with your booking' : 'Clicca qui per procedere con la prenotazione';
+            
+            // Traduzione menu (ID gestiti da menu.js)[cite: 2]
+            document.getElementById('link-calendar').textContent = isIt ? 'Calendar' : 'Calendario';
+            document.getElementById('link-todo').textContent = isIt ? 'Things to Do' : 'Cosa Fare';
+            document.getElementById('link-park').textContent = isIt ? 'Where to Park' : 'Dove Parcheggiare';
+            document.getElementById('link-reviews').textContent = isIt ? 'Reviews' : 'Dicono di Noi';
+            document.getElementById('link-book').textContent = isIt ? 'Book' : 'Prenota';
+            document.getElementById('link-pos').textContent = isIt ? 'Location' : 'Posizione';
+
+            document.getElementById('langBtn').textContent = isIt ? "Passa all'Italiano" : 'Switch to English';
+            currentLang = isIt ? 'en' : 'it';
+        }
+    </script>
+</body>
+</html>
